@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kurulum · Anahtarı şifrele</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#151412);--card:light-dark(#fff,#211f1c);--ink:light-dark(#1b1a18,#f1ede8);--mut:light-dark(#615b54,#b5ada4);--line:light-dark(#e3ded7,#36322d);--acc:#0d7680;--warn:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:40px auto;padding:0 16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+h1{font-size:26px;margin:0 0 6px}p{color:var(--mut)}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,textarea{width:100%;font:15px system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+textarea{height:140px;font-family:ui-monospace,monospace;font-size:12px}
+button{margin-top:14px;font:600 15px system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+#m{margin-top:10px;font-weight:600}
+.guc{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.guc i{display:block;height:100%;width:0;transition:width .2s}
+#gy{font-size:14px;color:var(--mut);margin-top:4px}
+ul{color:var(--mut);font-size:14px;padding-left:20px}
+</style>
+</head>
+<body>
+<main><div class="k">
+<h1>Anahtarı şifrele</h1>
+<p>Bu sayfa her şeyi <b>senin tarayıcında</b> yapar. İnternete hiçbir şey göndermez (sayfanın güvenlik kuralı buna izin vermiyor). ThingSpeak <b>Read API Key</b>'i, seçtiğin şifreyle kilitler. Çıkan kilitli metni paylaşmak güvenlidir: şifre olmadan açılamaz.</p>
+<label for="key">ThingSpeak Read API Key</label><input id="key" autocomplete="off" spellcheck="false" autocapitalize="characters">
+<label for="p1">Site şifresi</label><input id="p1" type="password" autocomplete="new-password">
+<div class="guc"><i id="gb"></i></div><div id="gy">En az 12 karakter. Büyük harf, küçük harf, rakam ve işaret karışık olsun ya da 4–5 kelimelik uzun bir cümle seç.</div>
+<label for="p2">Şifre tekrar</label><input id="p2" type="password" autocomplete="new-password">
+<button id="b">Kilitle</button>
+<div id="m" role="status"></div>
+<label for="out">Kilitli metin (bunu kopyalayıp gönder)</label><textarea id="out" readonly></textarea>
+<ul>
+<li>Write API Key'i buraya <b>yazma</b>. Sadece Read API Key.</li>
+<li>Şifreyi kimseyle mesajla paylaşma, Claude'a da yazma.</li>
+<li>Şifreyi unutursan bu sayfayla yeni bir kilitli metin oluşturman yeter.</li>
+</ul>
+</div></main>
+<script src="kripto.js"></script>
+<script src="anahtar.js"></script>
+</body>
+</html>

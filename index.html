@@ -3,145 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kolon Çatlak İzleme · Canlı</title>
-<meta name="description" content="Manyetik alan ve Hall etkisi ile yapısal çatlak hareketlerinin düşük maliyetli izlenmesi. TÜBİTAK 2204-A projesi canlı ölçüm sayfası.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.thingspeak.com; base-uri 'none'; form-action 'none'">
+<title>Kolon Çatlak İzleme · Panel</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#151412);--card:light-dark(#fff,#211f1c);--ink:light-dark(#1b1a18,#f1ede8);--mut:light-dark(#615b54,#b5ada4);--line:light-dark(#e3ded7,#36322d);--acc:#0d7680;--acc2:#c2410c;--warn:#b91c1c}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141311);--card:light-dark(#fff,#201e1b);--ink:light-dark(#1b1a18,#f1ede8);--mut:light-dark(#625c55,#b3aba2);--line:light-dark(#e4dfd8,#35312c);--acc:#0d7680;--acc2:#c2410c;--c3:#7c3aed;--c4:#ca8a04;--c5:#db2777;--c6:#2563eb;--warn:#b91c1c;--ok:#15803d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header,main,footer{max-width:1100px;margin:auto;padding:0 16px}
-header{padding-top:28px}
-h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
-.alt{color:var(--mut);margin:0;max-width:70ch}
-.rozet{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}
-.nokta{width:10px;height:10px;border-radius:50%;background:#9ca3af}
-.nokta.canli{background:#16a34a;box-shadow:0 0 0 0 #16a34a80;animation:n 2s infinite}
-@keyframes n{to{box-shadow:0 0 0 10px #16a34a00}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.bar h1{font-size:19px;margin:0;font-weight:800}
+.dur{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);margin-right:auto}
+.nokta{width:10px;height:10px;border-radius:50%;background:#9ca3af;flex:none}
+.nokta.canli{background:#16a34a;animation:n 2s infinite}.nokta.kotu{background:var(--warn)}
+@keyframes n{0%{box-shadow:0 0 0 0 #16a34a80}100%{box-shadow:0 0 0 9px #16a34a00}}
 @media (prefers-reduced-motion:reduce){.nokta.canli{animation:none}}
-.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
-.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.k .e{font-size:13px;color:var(--mut)}
-.k .d{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums;margin-top:2px}
-.k .d small{font-size:15px;font-weight:500;color:var(--mut);margin-left:3px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav button,.btn,.sec button{font:600 14px system-ui,sans-serif;min-height:38px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true],.sec button[aria-pressed=true],.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+main{padding:16px 0 40px}
+.hide{display:none!important}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k .e{font-size:12.5px;color:var(--mut)}
+.k .d{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.k .d small{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}
+.k .a{font-size:12.5px;color:var(--mut);margin-top:2px}
 .k.uyari{border-color:var(--warn)}.k.uyari .d{color:var(--warn)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-.panel h2{font-size:18px;margin:0 0 4px}
-.panel .alt{font-size:14px}
-.ust{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.sec{display:flex;gap:6px;flex-wrap:wrap}
-.sec button{font:600 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.sec button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-svg{display:block;width:100%;height:auto;overflow:visible}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:17px;margin:0 0 2px}.panel .alt{font-size:13px;color:var(--mut);margin:0 0 8px}
+.ust{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.sec{display:flex;gap:5px;flex-wrap:wrap}
+.secim{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0}
+.secim label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.secim input{width:18px;height:18px;accent-color:var(--acc)}
+.sw{width:14px;height:4px;border-radius:2px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 svg text{fill:var(--mut);font-size:11px;font-family:system-ui,sans-serif}
-.lej{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap}
-.lej i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.bos{padding:40px 10px;text-align:center;color:var(--mut)}
-.bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.bilgi p{margin:.4em 0;font-size:15px}
-footer{color:var(--mut);font-size:13px;padding-bottom:30px}
+.bos{padding:36px 10px;text-align:center;color:var(--mut)}
+.uyarilar{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.u{border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px;border:1px solid}
+.u.r{background:light-dark(#fef2f2,#3b1414);border-color:var(--warn);color:light-dark(#991b1b,#fca5a5)}
+.u.y{background:light-dark(#fffbeb,#3a2e0b);border-color:#d97706;color:light-dark(#92400e,#fcd34d)}
+.u.g{background:light-dark(#f0fdf4,#0f2a18);border-color:var(--ok);color:light-dark(#166534,#86efac)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:12.5px}
+.tablo{overflow-x:auto}
+.ayar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ayar label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input[type=number],input[type=password],select{font:15px system-ui,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:38px}
+input[type=number]{width:120px}
+.giris{position:fixed;inset:0;z-index:10;background:var(--bg);display:grid;place-items:center;padding:16px}
+.giris .k{width:min(420px,100%);padding:22px}
+.giris h1{margin:0 0 4px;font-size:24px}
+.giris input[type=password]{width:100%;margin:12px 0 8px}
+.giris .btn{width:100%;margin-top:10px}
+.giris .hat{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.giris .hat input{width:18px;height:18px;margin:0}
+#gm{min-height:22px;color:var(--warn);font-size:14px;margin-top:8px}
+.kilit{font-size:12.5px;color:var(--mut);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.ipucu{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:7px;display:none;z-index:9;line-height:1.45}
+.ozet{font-size:14px;margin:6px 0 0}
+footer{color:var(--mut);font-size:12.5px;padding:10px 0 30px}
 a{color:var(--acc)}
-#durum{font-size:14px;color:var(--mut)}
-.ipucu{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:6px;display:none;white-space:nowrap;z-index:5}
 </style>
 </head>
 <body>
-<header>
+<div class="giris" id="giris"><div class="k">
 <h1>Kolon Çatlak İzleme</h1>
-<p class="alt">Manyetik alan ve Hall etkisi ile yapısal çatlak hareketlerinin düşük maliyetli izlenmesi. Bu sayfa cihazdan gelen ölçümleri canlı gösterir.</p>
-<div class="rozet"><span class="nokta" id="nokta"></span><span id="durum">Veri yükleniyor…</span></div>
-</header>
-<main>
-<section class="kartlar" aria-label="Son değerler">
-<div class="k"><div class="e">Açıklık değişimi</div><div class="d" id="vW">–</div></div>
-<div class="k"><div class="e">Köprü (tabliye) sıcaklığı</div><div class="d" id="vT2">–</div></div>
-<div class="k"><div class="e">Cihaz (gövde) sıcaklığı</div><div class="d" id="vT">–</div></div>
-<div class="k" id="kDis"><div class="e">Dış manyetik alan</div><div class="d" id="vDis">–</div></div>
+<p style="color:var(--mut);margin:0">Bu panel şifrelidir. Ölçümler yalnızca şifreyi bilenlere açılır.</p>
+<form id="gf" autocomplete="on">
+<input type="text" name="username" value="kolon" autocomplete="username" hidden>
+<input id="gp" type="password" placeholder="Şifre" autocomplete="current-password" aria-label="Şifre" required>
+<label class="hat"><input id="ghat" type="checkbox"> Bu sekme açık kaldıkça hatırla (en çok 8 saat)</label>
+<button class="btn p" id="gb">Giriş</button></form>
+<div id="gm" role="alert"></div>
+<div class="kilit">🔒 Anahtar tarayıcında PBKDF2-SHA256 (600 000 tur) + AES-256-GCM ile çözülür. Şifre hiçbir yere gönderilmez. 30 dakika işlem yapılmazsa oturum kapanır.</div>
+</div></div>
+
+<header><div class="wrap">
+<div class="bar"><h1>Kolon Çatlak İzleme</h1><div class="dur"><span class="nokta" id="nokta"></span><span id="durum">–</span></div>
+<button class="btn" id="yenile" title="Şimdi yenile">↻ Yenile</button><button class="btn" id="cikis">Çıkış</button></div>
+<nav role="tablist">
+<button role="tab" data-t="genel" aria-selected="true">Genel</button>
+<button role="tab" data-t="grafik" aria-selected="false">Grafikler</button>
+<button role="tab" data-t="deney" aria-selected="false">Deney</button>
+<button role="tab" data-t="cihaz" aria-selected="false">Cihaz</button>
+<button role="tab" data-t="veri" aria-selected="false">Veri</button>
+</nav></div></header>
+
+<main class="wrap">
+<section id="t-genel">
+<div class="uyarilar" id="uyarilar"></div>
+<div class="kartlar">
+<div class="k"><div class="e">Açıklık (sıfıra göre)</div><div class="d" id="kW">–</div><div class="a" id="kWa"></div></div>
+<div class="k"><div class="e">Son 24 saatte değişim</div><div class="d" id="k24">–</div><div class="a" id="k24a"></div></div>
+<div class="k" id="kEgK"><div class="e">Eğilim (son 7 gün)</div><div class="d" id="kEg">–</div><div class="a" id="kEga"></div></div>
+<div class="k"><div class="e">Köprü sıcaklığı</div><div class="d" id="kT2">–</div><div class="a" id="kT2a"></div></div>
+<div class="k"><div class="e">Cihaz sıcaklığı</div><div class="d" id="kT">–</div><div class="a" id="kTa"></div></div>
+<div class="k" id="kDisK"><div class="e">Dış manyetik alan</div><div class="d" id="kDis">–</div><div class="a" id="kDisa"></div></div>
+</div>
+<div class="panel"><h2>Son 24 saat</h2><p class="alt">Açıklık (µm, sol eksen) ve köprü sıcaklığı (°C, sağ eksen). Alttaki kırmızı çizgiler dış alan işaretli anlar.</p><div id="gGenel"></div></div>
+<div class="panel"><h2>Uyarı sınırları</h2><p class="alt">Bu tarayıcıda saklanır. Aşılırsa üstte uyarı çıkar.</p>
+<div class="ayar">
+<label>24 saatte en fazla değişim (µm)<input type="number" id="sD24" step="1" min="1"></label>
+<label>Eğilim sınırı (µm/gün)<input type="number" id="sEg" step="0.5" min="0.1"></label>
+<label>Veri gelmezse uyar (dk)<input type="number" id="sYas" step="1" min="2"></label>
+<button class="btn p" id="sKay">Kaydet</button></div></div>
 </section>
 
-<section class="panel">
-<div class="ust"><div><h2>Açıklık değişimi</h2><p class="alt">Sıcaklık düzeltmeli, µm (1 µm = 0,001 mm). Pozitif: çatlak açılıyor.</p></div>
-<div class="sec" role="group" aria-label="Zaman aralığı">
-<button data-s="6" aria-pressed="false">6 saat</button><button data-s="24" aria-pressed="true">24 saat</button><button data-s="168" aria-pressed="false">7 gün</button></div></div>
-<div id="g1"></div>
+<section id="t-grafik" class="hide">
+<div class="panel">
+<div class="ust"><div><h2>Zamana göre</h2><p class="alt">İstediğin ölçümleri seç. İki birimde sol ve sağ eksen kullanılır; daha fazlasında hepsi 0–100'e ölçeklenir (gerçek değerler imleçte görünür).</p></div>
+<div class="sec" id="aralik" role="group" aria-label="Zaman aralığı"></div></div>
+<div class="secim" id="seriler"></div>
+<div id="gZaman"></div>
+</div>
+<div class="panel">
+<div class="ust"><div><h2>Sıcaklığa göre açıklık (X–Y)</h2><p class="alt">Her nokta bir ölçüm. Çizgi en küçük kareler doğrusu, eğimi µm/°C.</p></div>
+<div class="sec"><select id="xyX" aria-label="X ekseni"><option value="T2">Köprü sıcaklığı</option><option value="T">Cihaz sıcaklığı</option></select></div></div>
+<div id="gXY"></div><p class="ozet" id="xyOz"></p>
+</div>
 </section>
 
-<section class="panel">
-<div class="ust"><div><h2>Sıcaklıklar</h2><p class="alt">°C</p></div>
-<div class="lej"><span><i style="background:var(--acc2)"></i>Köprü</span><span><i style="background:var(--acc)"></i>Cihaz</span></div></div>
-<div id="g2"></div>
+<section id="t-deney" class="hide">
+<div class="panel"><h2>Deneyler</h2><p class="alt">Seçili zaman aralığındaki otomatik deney aşamaları (aralık Grafikler sekmesinden değişir).</p>
+<div id="dYok" class="bos hide">Bu aralıkta deney yok. Grafikler sekmesinden aralığı büyütebilirsin.</div>
+<div id="dVar">
+<div class="tablo"><table><thead><tr><th>Aşama</th><th>Başlangıç</th><th>Süre</th><th>Köprü °C</th><th>Açıklık µm</th><th>Isıtıcı %</th></tr></thead><tbody id="dTab"></tbody></table></div>
+<div id="gDeney" style="margin-top:12px"></div><p class="ozet" id="dOz"></p>
+</div></div>
 </section>
 
-<section class="panel bilgi">
-<div><h2>Nasıl çalışıyor?</h2>
-<p>Çatlağın bir tarafına küçük bir mıknatıs, diğer tarafına bir Hall sensörü (49E) takılır. Çatlak açılıp kapandıkça mıknatıs ile sensör arasındaki mesafe değişir, sensörün gördüğü manyetik alan da değişir.</p>
-<p>ESP32 bu değişimi mikrometre düzeyinde ölçer, sıcaklık etkisini düzeltir ve her dakika buraya gönderir.</p></div>
-<div><h2>Neden önemli?</h2>
-<p>Binalardaki çatlakların zamanla büyüyüp büyümediğini anlamak deprem güvenliği için kritiktir. Ticari çatlak ölçerler pahalıdır. Bu cihaz yaygın ve ucuz parçalarla aynı işi yapmayı hedefler.</p>
-<p>Laboratuvar deneyinde, ısıtılan alüminyum köprüde ölçülen uzama teorik değerle %3 farkla örtüştü.</p></div>
+<section id="t-cihaz" class="hide">
+<div class="kartlar">
+<div class="k"><div class="e">Son veri</div><div class="d" id="cYas">–</div><div class="a" id="cYasa"></div></div>
+<div class="k"><div class="e">Bu aralıktaki ölçüm</div><div class="d" id="cN">–</div><div class="a" id="cNa"></div></div>
+<div class="k"><div class="e">Veri kesintisi (&gt;5 dk)</div><div class="d" id="cBos">–</div><div class="a" id="cBosa"></div></div>
+<div class="k"><div class="e">Cihaz durumu</div><div class="d" id="cSt" style="font-size:17px">–</div></div>
+</div>
+<div class="panel"><h2>Sensör gerilimleri</h2><p class="alt">Ana 49E ve referans 49E (mV). Referansın ani değişimi dış alan işaretidir.</p><div id="gV"></div></div>
+<div class="panel"><h2>Dış alan olayları</h2><p class="alt">Ölçümün dış manyetik alan nedeniyle işaretlendiği zamanlar. Veri silinmez, sadece işaretlenir.</p>
+<div class="tablo"><table><thead><tr><th>Başlangıç</th><th>Süre</th><th>İşaretli saniye</th></tr></thead><tbody id="cDis"></tbody></table></div></div>
+<div class="panel"><h2>Kesintiler</h2><div class="tablo"><table><thead><tr><th>Başlangıç</th><th>Bitiş</th><th>Süre</th></tr></thead><tbody id="cKes"></tbody></table></div></div>
 </section>
+
+<section id="t-veri" class="hide">
+<div class="panel"><h2>Veriyi indir</h2><p class="alt">Seçili zaman aralığındaki bütün ölçümler CSV olarak (Excel ve MATLAB açar).</p>
+<button class="btn p" id="csv">CSV indir</button> <span id="csvA" style="color:var(--mut);font-size:14px"></span></div>
+<div class="panel"><h2>Özet istatistik</h2><div class="tablo"><table><thead><tr><th>Ölçüm</th><th>En küçük</th><th>Ortalama</th><th>En büyük</th><th>Std. sapma</th></tr></thead><tbody id="vIst"></tbody></table></div></div>
+</section>
+<footer>TÜBİTAK 2204-A · Manyetik alan ve Hall etkisi ile yapısal çatlak hareketlerinin düşük maliyetli izlenmesi · Sayfa her dakika yenilenir.</footer>
 </main>
-<footer>
-<p>TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri · Veriler <a href="https://thingspeak.mathworks.com/channels/3626359" target="_blank" rel="noopener">ThingSpeak kanalı 3626359</a> üzerinden okunur · Sayfa her dakika kendini yeniler.</p>
-</footer>
 <div class="ipucu" id="ip"></div>
-<script>
-const KANAL=3626359;let saat=24,veri=[];
-const $=i=>document.getElementById(i);
-const f=(x,d)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
-function sayi(v){if(v===null||v===undefined||v==='')return NaN;return parseFloat(String(v).replace(',','.'))}
-async function yukle(){
- const n=Math.min(8000,saat*60+5);
- try{
-  const r=await fetch(`https://api.thingspeak.com/channels/${KANAL}/feeds.json?results=${n}&status=true`);
-  if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
-  const sinir=Date.now()-saat*3600e3;
-  veri=(j.feeds||[]).map(e=>({t:new Date(e.created_at).getTime(),w:sayi(e.field1),T:sayi(e.field2),T2:sayi(e.field3),dis:sayi(e.field6),h:sayi(e.field7),as:sayi(e.field8),st:e.status||''})).filter(e=>e.t>=sinir);
-  ciz();
- }catch(e){$('durum').textContent='Veri alınamadı ('+e.message+'). Bir dakika sonra yeniden denenecek.'}
-}
-function ciz(){
- if(!veri.length){$('durum').textContent='Bu aralıkta veri yok. Cihaz bağlandığında burada görünecek.';$('nokta').className='nokta';
-  ['g1','g2'].forEach(i=>$(i).innerHTML='<div class="bos">Henüz veri yok</div>');return}
- const son=veri[veri.length-1],yas=(Date.now()-son.t)/60000,canli=yas<5;
- $('nokta').className='nokta'+(canli?' canli':'');
- $('durum').textContent=(canli?'Canlı':'Cihaz şu an veri göndermiyor')+' · son ölçüm '+new Date(son.t).toLocaleString('tr-TR')+(son.st?' · '+son.st:'');
- const ilkW=veri.find(e=>!isNaN(e.w));
- const um=e=>isNaN(e.w)||!ilkW?NaN:(e.w)*1000;
- $('vW').innerHTML=isNaN(son.w)?'–':f(son.w*1000,1)+'<small>µm</small>';
- $('vT2').innerHTML=isNaN(son.T2)?'–':f(son.T2,1)+'<small>°C</small>';
- $('vT').innerHTML=isNaN(son.T)?'–':f(son.T,1)+'<small>°C</small>';
- const d=son.dis>0;$('kDis').className='k'+(d?' uyari':'');$('vDis').textContent=isNaN(son.dis)?'–':(d?'⚠ Var':'Yok');
- grafik($('g1'),[{y:veri.map(um),c:'var(--acc)',ad:'Açıklık',b:'µm',d:1}]);
- grafik($('g2'),[{y:veri.map(e=>e.T2),c:'var(--acc2)',ad:'Köprü',b:'°C',d:2},{y:veri.map(e=>e.T),c:'var(--acc)',ad:'Cihaz',b:'°C',d:2}]);
-}
-function grafik(el,S){
- const W=Math.max(320,el.clientWidth||900),H=260,L=48,R=10,T=10,B=26,x=veri.map(e=>e.t);
- const ys=S.flatMap(s=>s.y).filter(v=>!isNaN(v));if(!ys.length){el.innerHTML='<div class="bos">Bu ölçüm için veri yok</div>';return}
- let y0=Math.min(...ys),y1=Math.max(...ys);if(y1-y0<1e-9){y0-=1;y1+=1}const p=(y1-y0)*.08;y0-=p;y1+=p;
- const x0=x[0],x1=Math.max(x[x.length-1],x0+60e3);
- const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
- let g='';const adim=nice((y1-y0)/5);
- for(let v=Math.ceil(y0/adim)*adim;v<=y1;v+=adim)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${f(v,adim<1?1:0)}</text>`;
- const sa=(x1-x0)/3600e3,ta=sa<=8?3600e3:sa<=30?4*3600e3:24*3600e3;
- for(let t=Math.ceil(x0/ta)*ta;t<=x1;t+=ta){const dt=new Date(t);g+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle">${ta>=864e5?dt.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):dt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</text>`}
- for(const s of S){let d='',acik=false;s.y.forEach((v,i)=>{if(isNaN(v)||(i&&x[i]-x[i-1]>15*60e3)){if(isNaN(v)){acik=false;return}acik=false}d+=(acik?'L':'M')+X(x[i]).toFixed(1)+' '+Y(v).toFixed(1);acik=true});
-  g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`}
- g+=`<line id="cz" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="3 3" visibility="hidden"/>`;
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.map(s=>s.ad).join(', ')} grafiği">${g}</svg>`;
- const svg=el.firstChild,ip=$('ip'),cz=svg.querySelector('#cz');
- svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*W;if(px<L){ip.style.display='none';return}
-  const t=x0+(px-L)/(W-L-R)*(x1-x0);let i=0,b=1e99;x.forEach((v,k)=>{const dd=Math.abs(v-t);if(dd<b){b=dd;i=k}});
-  cz.setAttribute('x1',X(x[i]));cz.setAttribute('x2',X(x[i]));cz.setAttribute('visibility','visible');
-  ip.innerHTML=new Date(x[i]).toLocaleString('tr-TR')+'<br>'+S.map(s=>s.ad+': '+f(s.y[i],s.d)+' '+s.b).join('<br>');
-  ip.style.display='block';ip.style.left=Math.min(ev.clientX+12,innerWidth-180)+'px';ip.style.top=(ev.clientY+12)+'px'};
- svg.onpointerleave=()=>{ip.style.display='none';cz.setAttribute('visibility','hidden')};
-}
-function nice(s){const e=Math.pow(10,Math.floor(Math.log10(s))),m=s/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{saat=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(c=>c.setAttribute('aria-pressed',c===b));yukle()});
-addEventListener('resize',()=>veri.length&&ciz());
-yukle();setInterval(yukle,60000);
-</script>
+<script src="config.js"></script>
+<script src="kripto.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
