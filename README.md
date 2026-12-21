@@ -15,4 +15,4 @@ TÜBİTAK 2204-A: *Manyetik Alan ve Hall Etkisi ile Yapısal Çatlak Hareketleri
 
 ## Kurulum
 1. ThingSpeak › Sharing › *Keep channel view private*.
-2. `anahtar.html` sayfasında Read API Key + site şifresi → çıkan kilitli metni `config.js` içindeki `kilit` alanına koy.
+2. Kilitli metin yardımcı sayfayla (anahtar.html, repoda tutulmuyor) üretilir ve `config.js` › `kilit` alanına konur.
