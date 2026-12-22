@@ -7,7 +7,7 @@ const C = window.KOLON_AYAR || {};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const S = [
   { id: 'w', ad: 'Açıklık', b: 'µm', d: 1, c: 'var(--acc)' },
-  { id: 'T2', ad: 'Köprü sıcaklığı', b: '°C', d: 2, c: 'var(--acc2)' },
+  { id: 'T2', ad: 'Köprü modeli sıcaklığı', b: '°C', d: 2, c: 'var(--acc2)' },
   { id: 'T', ad: 'Cihaz sıcaklığı', b: '°C', d: 2, c: 'var(--c3)' },
   { id: 'Va', ad: 'Ana 49E', b: 'mV', d: 1, c: 'var(--c6)' },
   { id: 'Vr', ad: 'Referans 49E', b: 'mV', d: 1, c: 'var(--c5)' },
@@ -157,7 +157,7 @@ function deney() {
   $('dTab').innerHTML = st.map(x => `<tr><td>${x.ad}</td><td>${zm(x.t)}</td><td>${sure(x.s)}</td><td>${f(x.T2, 2)}</td><td>${f(x.w, 1)}</td><td>${f(x.h, 0)}</td></tr>`).join('');
   xy($('gDeney'), st.map(x => x.T2), st.map(x => x.w), S[1], true);
   const ft = fit(st.map(x => x.T2), st.map(x => x.w));
-  $('dOz').innerHTML = ft ? `Aşama sonu ortalamalarına göre eğim <b>${f(ft.a, 2)} µm/°C</b> (±${f(ft.se * 2, 2)}, R² ${f(ft.r2, 3)}). Alüminyum köprü için beklenen yaklaşık −11,7 µm/°C.` : '';
+  $('dOz').innerHTML = ft ? `Aşama sonu ortalamalarına göre eğim <b>${f(ft.a, 2)} µm/°C</b> (±${f(ft.se * 2, 2)}, R² ${f(ft.r2, 3)}). Alüminyum köprü modeli için beklenen yaklaşık −11,7 µm/°C.` : '';
 }
 function cihaz() {
   const sl = veri[veri.length - 1];

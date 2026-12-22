@@ -103,11 +103,11 @@ a{color:var(--acc)}
 <div class="k"><div class="e">Açıklık (sıfıra göre)</div><div class="d" id="kW">–</div><div class="a" id="kWa"></div></div>
 <div class="k"><div class="e">Son 24 saatte değişim</div><div class="d" id="k24">–</div><div class="a" id="k24a"></div></div>
 <div class="k" id="kEgK"><div class="e">Eğilim (son 7 gün)</div><div class="d" id="kEg">–</div><div class="a" id="kEga"></div></div>
-<div class="k"><div class="e">Köprü sıcaklığı</div><div class="d" id="kT2">–</div><div class="a" id="kT2a"></div></div>
+<div class="k"><div class="e">Köprü modeli sıcaklığı</div><div class="d" id="kT2">–</div><div class="a" id="kT2a"></div></div>
 <div class="k"><div class="e">Cihaz sıcaklığı</div><div class="d" id="kT">–</div><div class="a" id="kTa"></div></div>
 <div class="k" id="kDisK"><div class="e">Dış manyetik alan</div><div class="d" id="kDis">–</div><div class="a" id="kDisa"></div></div>
 </div>
-<div class="panel"><h2>Son 24 saat</h2><p class="alt">Açıklık (µm, sol eksen) ve köprü sıcaklığı (°C, sağ eksen). Alttaki kırmızı çizgiler dış alan işaretli anlar.</p><div id="gGenel"></div></div>
+<div class="panel"><h2>Son 24 saat</h2><p class="alt">Açıklık (µm, sol eksen) ve köprü modeli sıcaklığı (°C, sağ eksen). Alttaki kırmızı çizgiler dış alan işaretli anlar.</p><div id="gGenel"></div></div>
 <div class="panel"><h2>Uyarı sınırları</h2><p class="alt">Bu tarayıcıda saklanır. Aşılırsa üstte uyarı çıkar.</p>
 <div class="ayar">
 <label>24 saatte en fazla değişim (µm)<input type="number" id="sD24" step="1" min="1"></label>
@@ -125,7 +125,7 @@ a{color:var(--acc)}
 </div>
 <div class="panel">
 <div class="ust"><div><h2>Sıcaklığa göre açıklık (X–Y)</h2><p class="alt">Her nokta bir ölçüm. Çizgi en küçük kareler doğrusu, eğimi µm/°C.</p></div>
-<div class="sec"><select id="xyX" aria-label="X ekseni"><option value="T2">Köprü sıcaklığı</option><option value="T">Cihaz sıcaklığı</option></select></div></div>
+<div class="sec"><select id="xyX" aria-label="X ekseni"><option value="T2">Köprü modeli sıcaklığı</option><option value="T">Cihaz sıcaklığı</option></select></div></div>
 <div id="gXY"></div><p class="ozet" id="xyOz"></p>
 </div>
 </section>
@@ -134,7 +134,7 @@ a{color:var(--acc)}
 <div class="panel"><h2>Deneyler</h2><p class="alt">Seçili zaman aralığındaki otomatik deney aşamaları (aralık Grafikler sekmesinden değişir).</p>
 <div id="dYok" class="bos hide">Bu aralıkta deney yok. Grafikler sekmesinden aralığı büyütebilirsin.</div>
 <div id="dVar">
-<div class="tablo"><table><thead><tr><th>Aşama</th><th>Başlangıç</th><th>Süre</th><th>Köprü °C</th><th>Açıklık µm</th><th>Isıtıcı %</th></tr></thead><tbody id="dTab"></tbody></table></div>
+<div class="tablo"><table><thead><tr><th>Aşama</th><th>Başlangıç</th><th>Süre</th><th>Köprü modeli °C</th><th>Açıklık µm</th><th>Isıtıcı %</th></tr></thead><tbody id="dTab"></tbody></table></div>
 <div id="gDeney" style="margin-top:12px"></div><p class="ozet" id="dOz"></p>
 </div></div>
 </section>
@@ -160,8 +160,8 @@ a{color:var(--acc)}
 <footer>TÜBİTAK 2204-A · Manyetik alan ve Hall etkisi ile yapısal çatlak hareketlerinin düşük maliyetli izlenmesi · Sayfa her dakika yenilenir.</footer>
 </main>
 <div class="ipucu" id="ip"></div>
-<script src="config.js?v=3"></script>
-<script src="kripto.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="kripto.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
